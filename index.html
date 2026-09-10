@@ -1,0 +1,570 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>RIM SOVANNARA — Portfolio</title>
+<meta name="description" content="RIM SOVANNARA — mission-driven developer from Cambodia building performant tools across Android kernels, Linux, and web automation." />
+<meta property="og:title" content="RIM SOVANNARA — Portfolio" />
+<meta property="og:description" content="Mission-driven developer building performant tools across Android, Linux, and the web." />
+<meta property="og:type" content="website" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet" />
+<style>
+  /* ============ tokens ============ */
+  :root {
+    --bg: #f6f3 ; /* fallback */
+    --bg: #f6f3ec;
+    --bg-soft: #efe9df;
+    --surface: #fffdf9;
+    --ink: #1c1b22;
+    --ink-soft: #55525f;
+    --line: #e2dccf;
+    --indigo: #3a4ba0;
+    --indigo-bright: #4f63c4;
+    --sakura: #e0879f;
+    --sakura-soft: #f6dfe5;
+    --shadow: 24px 24px 0 rgba(28, 27, 34, .06);
+    --radius: 18px;
+    --maxw: 1080px;
+  }
+  :root[data-theme="dark"] {
+    --bg: #0d0e13;
+    --bg-soft: #14151d;
+    --surface: #161822;
+    --ink: #ece8e1;
+    --ink-soft: #9b98a6;
+    --line: #262838;
+    --indigo: #93a4ff;
+    --indigo-bright: #aab6ff;
+    --sakura: #f3a9bd;
+    --sakura-soft: #2a1f27;
+    --shadow: 24px 24px 0 rgba(0, 0, 0, .35);
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Zen Kaku Gothic New", system-ui, -apple-system, "Segoe UI", sans-serif;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+    transition: background .4s ease, color .4s ease;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { animation: none !important; transition: none !important; }
+  }
+
+  a { color: inherit; }
+  img { max-width: 100%; }
+
+  .wrap { max-width: var(--maxw); margin: 0 auto; padding-inline: 24px; }
+
+  /* ============ petals ============ */
+  #petals {
+    position: fixed; inset: 0; pointer-events: none; z-index: 1; overflow: hidden;
+  }
+  .petal {
+    position: absolute; top: -24px;
+    width: 14px; height: 14px;
+    background: var(--sakura);
+    opacity: .55;
+    border-radius: 12px 1px 12px 1px;
+    animation: fall linear infinite;
+  }
+  :root[data-theme="dark"] .petal { opacity: .35; }
+  @keyframes fall {
+    0%   { transform: translate3d(0,0,0) rotate(0deg); }
+    100% { transform: translate3d(40px, 105vh, 0) rotate(420deg); }
+  }
+
+  /* ============ header ============ */
+  header {
+    position: sticky; top: 0; z-index: 20;
+    backdrop-filter: blur(10px);
+    background: color-mix(in srgb, var(--bg) 82%, transparent);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav {
+    display: flex; align-items: center; justify-content: space-between;
+    height: 68px;
+  }
+  .brand { display: flex; align-items: baseline; gap: 10px; font-family: "Sora", sans-serif; font-weight: 800; letter-spacing: .04em; }
+  .brand .jp { font-family: "Zen Maru Gothic", sans-serif; color: var(--sakura); font-weight: 700; font-size: .85rem; }
+  .nav-links { display: flex; gap: 26px; align-items: center; }
+  .nav-links a {
+    text-decoration: none; font-size: .9rem; color: var(--ink-soft);
+    font-weight: 500; transition: color .2s;
+  }
+  .nav-links a:hover { color: var(--ink); }
+  .nav-links a::after {
+    content: ""; display: block; height: 2px; width: 0; background: var(--sakura);
+    transition: width .25s ease;
+  }
+  .nav-links a:hover::after { width: 100%; }
+
+  .toggle {
+    border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+    width: 40px; height: 40px; border-radius: 50%; cursor: pointer;
+    font-size: 1rem; display: grid; place-items: center;
+    transition: transform .3s ease, border-color .2s;
+  }
+  .toggle:hover { transform: rotate(-25deg); border-color: var(--sakura); }
+
+  @media (max-width: 640px) {
+    .nav-links { gap: 16px; }
+    .nav-links a.hide-sm { display: none; }
+  }
+
+  /* ============ layout sections ============ */
+  section { position: relative; z-index: 2; padding-block: 96px; }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-family: "Sora", sans-serif; font-weight: 600; font-size: .78rem;
+    letter-spacing: .22em; text-transform: uppercase; color: var(--indigo);
+    margin-bottom: 18px;
+  }
+  .eyebrow::before { content: ""; width: 28px; height: 2px; background: var(--indigo); }
+  .eyebrow .jp { font-family: "Zen Maru Gothic", sans-serif; letter-spacing: .1em; color: var(--sakura); text-transform: none; }
+
+  h1, h2, h3 { font-family: "Sora", sans-serif; line-height: 1.15; margin: 0; }
+
+  /* ============ hero ============ */
+  .hero { padding-top: 120px; padding-bottom: 110px; }
+  .hero .wrap { display: grid; grid-template-columns: 1.35fr .9fr; gap: 60px; align-items: center; }
+  .hero-portrait { position: relative; justify-self: end; }
+  .hero-portrait .frame {
+    position: relative; width: min(320px, 72vw); aspect-ratio: 4 / 5;
+    border: 1.5px solid var(--ink); border-radius: 4px;
+    overflow: hidden; background: var(--surface);
+    box-shadow: 16px 16px 0 var(--sakura-soft);
+    transition: transform .25s ease, box-shadow .25s ease;
+  }
+  .hero-portrait .frame img {
+    width: 100%; height: 100%; object-fit: cover; display: block;
+    filter: saturate(1.03) contrast(1.02);
+  }
+  .hero-portrait .frame::before {
+    content: ""; position: absolute; top: 0; left: 0; z-index: 2;
+    border-width: 0 40px 40px 0; border-style: solid;
+    border-color: transparent var(--sakura) transparent transparent;
+    transition: border-right-color .25s;
+  }
+  .hero-portrait:hover .frame { transform: translate(-4px, -4px); box-shadow: 20px 20px 0 var(--indigo); }
+  .hero-portrait:hover .frame::before { border-right-color: var(--indigo); }
+  .hero-portrait .badge {
+    position: absolute; bottom: -14px; right: -14px; z-index: 3;
+    background: var(--ink); color: var(--bg);
+    font-family: "Zen Maru Gothic", sans-serif; font-weight: 700;
+    font-size: .8rem; letter-spacing: .12em;
+    padding: 7px 14px; border-radius: 999px;
+  }
+  @media (max-width: 860px) {
+    .hero .wrap { grid-template-columns: 1fr; gap: 44px; }
+    .hero-portrait { justify-self: start; order: -1; }
+    .hero-portrait .frame { box-shadow: 12px 12px 0 var(--sakura-soft); }
+  }
+  .hero .kicker {
+    font-family: "Zen Maru Gothic", sans-serif; color: var(--sakura);
+    font-weight: 700; letter-spacing: .3em; font-size: .95rem;
+  }
+  .hero h1 {
+    font-size: clamp(2.8rem, 9vw, 6rem);
+    font-weight: 800; letter-spacing: -.02em;
+    margin: 14px 0 8px;
+  }
+  .hero h1 .stroke {
+    -webkit-text-stroke: 2px var(--ink); color: transparent;
+  }
+  .hero .role {
+    font-size: clamp(1.05rem, 2.5vw, 1.4rem);
+    color: var(--ink-soft); font-weight: 500; max-width: 44ch;
+    margin-top: 18px;
+  }
+  .hero .role b { color: var(--ink); font-weight: 700; }
+  .cta { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 38px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 13px 24px; border-radius: 999px; text-decoration: none;
+    font-family: "Sora", sans-serif; font-weight: 600; font-size: .92rem;
+    border: 1.5px solid var(--ink);
+    transition: transform .18s ease, background .2s, color .2s;
+  }
+  .btn.primary { background: var(--ink); color: var(--bg); }
+  .btn:hover { transform: translate(-2px, -2px); }
+  .btn.primary:hover { background: var(--indigo); border-color: var(--indigo); color: #fff; }
+  .btn.ghost:hover { background: var(--sakura); border-color: var(--sakura); color: #fff; }
+
+  .meta-row {
+    display: flex; flex-wrap: wrap; gap: 22px 34px; margin-top: 54px;
+    padding-top: 26px; border-top: 1px solid var(--line);
+    font-size: .9rem; color: var(--ink-soft);
+  }
+  .meta-row b { color: var(--ink); font-family: "Sora", sans-serif; }
+
+  /* ============ about ============ */
+  .about-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 56px; align-items: start; }
+  .about-grid p { font-size: 1.08rem; color: var(--ink-soft); }
+  .about-grid p b { color: var(--ink); }
+  .card-note {
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: var(--radius); padding: 26px;
+    box-shadow: var(--shadow);
+  }
+  .card-note h3 { font-size: 1rem; margin-bottom: 14px; }
+  .card-note ul { margin: 0; padding-left: 18px; color: var(--ink-soft); }
+  .card-note li { margin-bottom: 8px; }
+  @media (max-width: 820px) { .about-grid { grid-template-columns: 1fr; gap: 32px; } }
+
+  /* ============ skills ============ */
+  .skill-block { margin-bottom: 30px; }
+  .skill-block h3 {
+    font-size: .82rem; letter-spacing: .18em; text-transform: uppercase;
+    color: var(--ink-soft); margin-bottom: 14px; font-family: "Sora", sans-serif;
+  }
+  .chips { display: flex; flex-wrap: wrap; gap: 10px; }
+  .chip {
+    padding: 8px 16px; border-radius: 999px;
+    border: 1px solid var(--line); background: var(--surface);
+    font-size: .88rem; font-weight: 500;
+    transition: transform .15s, border-color .2s, color .2s;
+  }
+  .chip:hover { transform: translateY(-3px); border-color: var(--sakura); color: var(--sakura); }
+
+  /* ============ projects ============ */
+  .proj-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; flex-wrap: wrap; margin-bottom: 46px; }
+  .proj-head h2 { font-size: clamp(2rem, 5vw, 3rem); font-weight: 800; letter-spacing: -.02em; }
+  .grid {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px;
+  }
+  @media (max-width: 760px) { .grid { grid-template-columns: 1fr; } }
+  .proj {
+    position: relative; display: flex; flex-direction: column;
+    background: var(--surface);
+    border: 1.5px solid var(--ink);
+    border-radius: 4px;
+    padding: 26px 24px 22px;
+    text-decoration: none;
+    overflow: hidden;
+    transition: transform .2s ease, box-shadow .2s ease;
+  }
+  .proj::before {
+    content: ""; position: absolute; top: 0; left: 0;
+    border-width: 0 34px 34px 0;
+    border-style: solid;
+    border-color: transparent var(--sakura) transparent transparent;
+    transition: border-right-color .2s;
+  }
+  .proj:hover { transform: translate(-4px, -4px); box-shadow: 10px 10px 0 var(--indigo); }
+  .proj:hover::before { border-right-color: var(--indigo); }
+  .proj .num {
+    font-family: "Sora", sans-serif; font-weight: 800; font-size: .8rem;
+    color: var(--sakura); letter-spacing: .1em;
+  }
+  .proj h3 { font-size: 1.28rem; margin: 10px 0 8px; font-weight: 700; }
+  .proj p { margin: 0 0 20px; color: var(--ink-soft); font-size: .95rem; flex: 1; }
+  .proj .foot { display: flex; align-items: center; justify-content: space-between; }
+  .tag {
+    font-family: "Sora", sans-serif; font-size: .75rem; font-weight: 600;
+    letter-spacing: .08em; text-transform: uppercase; color: var(--indigo);
+    border: 1px solid var(--line); padding: 4px 10px; border-radius: 999px;
+  }
+  .proj .arrow { font-family: "Sora", sans-serif; font-weight: 700; transition: transform .2s; }
+  .proj:hover .arrow { transform: translateX(5px); }
+
+  /* ============ contact ============ */
+  .contact { text-align: center; padding-bottom: 120px; }
+  .contact h2 { font-size: clamp(2.2rem, 7vw, 4.2rem); font-weight: 800; letter-spacing: -.02em; margin-bottom: 10px; }
+  .contact .jp-big {
+    font-family: "Zen Maru Gothic", sans-serif; color: var(--sakura);
+    letter-spacing: .3em; font-weight: 700; font-size: 1rem;
+  }
+  .contact p { color: var(--ink-soft); max-width: 46ch; margin: 20px auto 40px; }
+  .links { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; }
+  .links a {
+    padding: 12px 22px; border-radius: 999px; text-decoration: none;
+    border: 1.5px solid var(--ink); font-family: "Sora", sans-serif;
+    font-weight: 600; font-size: .9rem;
+    transition: transform .18s, background .2s, color .2s, border-color .2s;
+  }
+  .links a:hover { transform: translate(-2px,-2px); background: var(--ink); color: var(--bg); }
+
+  /* ============ footer ============ */
+  footer {
+    position: relative; z-index: 2;
+    border-top: 1px solid var(--line);
+    padding: 30px 0;
+    text-align: center; color: var(--ink-soft); font-size: .82rem;
+  }
+  footer .jp { font-family: "Zen Maru Gothic", sans-serif; color: var(--sakura); }
+
+  /* ============ reveal ============ */
+  .reveal { opacity: 0; transform: translateY(28px); transition: opacity .7s ease, transform .7s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+
+  /* decorative kanji watermark */
+  .watermark {
+    position: absolute; font-family: "Zen Maru Gothic", sans-serif; font-weight: 700;
+    font-size: clamp(7rem, 26vw, 20rem); color: var(--ink);
+    opacity: .035; z-index: 1; pointer-events: none; user-select: none;
+    line-height: 1;
+  }
+</style>
+</head>
+<body>
+
+<div id="petals" aria-hidden="true"></div>
+
+<header>
+  <div class="wrap nav">
+    <div class="brand">RIM SOVANNARA <span class="jp">開発者</span></div>
+    <nav class="nav-links">
+      <a href="#about" class="hide-sm">About</a>
+      <a href="#skills" class="hide-sm">Skills</a>
+      <a href="#work">Work</a>
+      <a href="#contact">Contact</a>
+      <button class="toggle" id="themeToggle" aria-label="Toggle dark mode" title="Toggle theme">☾</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap">
+      <span class="watermark" style="top: 40px; right: -20px;">創</span>
+      <div class="hero-copy">
+        <p class="kicker reveal">こんにちは・HELLO</p>
+        <h1 class="reveal">
+          RIM<br /><span class="stroke">SOVANNARA</span>
+        </h1>
+        <p class="role reveal">
+          Mission-driven developer from <b>Cambodia</b> building performant tools —
+          from <b>Android kernels</b> and Linux internals to <b>web automation</b> and modern front-ends.
+          Fast learner, highly adaptable.
+        </p>
+        <div class="cta reveal">
+          <a class="btn primary" href="#work">View Work →</a>
+          <a class="btn ghost" href="https://github.com/Rimsovannara" target="_blank" rel="noopener">GitHub</a>
+        </div>
+        <div class="meta-row reveal">
+          <span><b>Location</b> &nbsp;Cambodia · UTC+7</span>
+          <span><b>Focus</b> &nbsp;Android · Linux · Automation</span>
+          <span><b>Status</b> &nbsp;Open to collaboration</span>
+        </div>
+      </div>
+      <div class="hero-portrait reveal">
+        <div class="frame">
+          <img src="profile.jpg" alt="Portrait of RIM SOVANNARA" width="640" height="800" />
+        </div>
+        <span class="badge">開発者</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="wrap">
+      <span class="eyebrow reveal">About <span class="jp">私について</span></span>
+      <div class="about-grid">
+        <div class="reveal">
+          <p>
+            I build low-level, high-impact tools. My work spans <b>Android OS &amp; kernel
+            optimization</b>, deep <b>Linux/Android integrations</b>, and <b>Python web
+            automation</b> — plus the occasional clean front-end build.
+          </p>
+          <p>
+            I thrive in fast-paced environments, pick up new frameworks quickly, and care about
+            performance and craft in equal measure. Always happy to talk about kernel work,
+            automation scripting, or web development.
+          </p>
+        </div>
+        <div class="card-note reveal">
+          <h3>Currently exploring</h3>
+          <ul>
+            <li>Temporary root &amp; OTA tooling for Redmi Turbo 4 (rodin)</li>
+            <li>KernelSU-Next — advanced Android root solutions</li>
+            <li>Resilient Playwright / Selenium automation</li>
+            <li>Lightweight, fast static web experiences</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="wrap">
+      <span class="watermark" style="bottom: 0; left: -30px;">技</span>
+      <span class="eyebrow reveal">Skills <span class="jp">技術</span></span>
+      <div class="skill-block reveal">
+        <h3>Languages</h3>
+        <div class="chips">
+          <span class="chip">Python</span>
+          <span class="chip">JavaScript</span>
+          <span class="chip">TypeScript</span>
+          <span class="chip">C</span>
+          <span class="chip">C++</span>
+          <span class="chip">Bash</span>
+          <span class="chip">Perl</span>
+          <span class="chip">HTML</span>
+          <span class="chip">CSS</span>
+        </div>
+      </div>
+      <div class="skill-block reveal">
+        <h3>Systems &amp; Mobile</h3>
+        <div class="chips">
+          <span class="chip">Linux</span>
+          <span class="chip">Android Kernel</span>
+          <span class="chip">KernelSU</span>
+          <span class="chip">Android Studio</span>
+          <span class="chip">Kotlin</span>
+        </div>
+      </div>
+      <div class="skill-block reveal">
+        <h3>Tools &amp; Automation</h3>
+        <div class="chips">
+          <span class="chip">Git</span>
+          <span class="chip">GitHub</span>
+          <span class="chip">Playwright</span>
+          <span class="chip">Selenium</span>
+          <span class="chip">Canva</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORK -->
+  <section id="work">
+    <div class="wrap">
+      <div class="proj-head">
+        <div>
+          <span class="eyebrow reveal">Selected Work <span class="jp">作品</span></span>
+          <h2 class="reveal">Things I've built</h2>
+        </div>
+        <a class="btn ghost reveal" href="https://github.com/Rimsovannara?tab=repositories" target="_blank" rel="noopener">All repos ↗</a>
+      </div>
+
+      <div class="grid">
+        <a class="proj reveal" href="https://github.com/Rimsovannara/tiktok-auto-unfollower" target="_blank" rel="noopener">
+          <span class="num">01</span>
+          <h3>tiktok-auto-unfollower</h3>
+          <p>A Python automation script using Playwright to intelligently mass-unfollow TikTok accounts, with rate-aware pacing and recovery.</p>
+          <div class="foot"><span class="tag">Python · Playwright</span><span class="arrow">↗</span></div>
+        </a>
+
+        <a class="proj reveal" href="https://github.com/Rimsovannara/LinkGrabber" target="_blank" rel="noopener">
+          <span class="num">02</span>
+          <h3>LinkGrabber</h3>
+          <p>A robust Python + Selenium scraper that auto-scrolls dynamically loading pages to extract and save every valid link.</p>
+          <div class="foot"><span class="tag">Python · Selenium</span><span class="arrow">↗</span></div>
+        </a>
+
+        <a class="proj reveal" href="https://github.com/Rimsovannara/KernelSU-Next" target="_blank" rel="noopener">
+          <span class="num">03</span>
+          <h3>KernelSU-Next</h3>
+          <p>Contributing to an advanced kernel-based root solution for Android — a maintained fork focused on next-gen device support.</p>
+          <div class="foot"><span class="tag">Kotlin · Kernel</span><span class="arrow">↗</span></div>
+        </a>
+
+        <a class="proj reveal" href="https://github.com/Rimsovannara/redmi-turbo-4-temp-root" target="_blank" rel="noopener">
+          <span class="num">04</span>
+          <h3>redmi-turbo-4-temp-root</h3>
+          <p>Temporary root guide and resources for the Redmi Turbo 4 (rodin) — no bootloader unlocking required.</p>
+          <div class="foot"><span class="tag">Android · Linux</span><span class="arrow">↗</span></div>
+        </a>
+
+        <a class="proj reveal" href="https://github.com/Rimsovannara/kfc-clone" target="_blank" rel="noopener">
+          <span class="num">05</span>
+          <h3>kfc-clone</h3>
+          <p>Educational KFC Cambodia store-locator clone — a study in web scraping, local asset pathing, and DOM manipulation.</p>
+          <div class="foot"><span class="tag">HTML · CSS · JS</span><span class="arrow">↗</span></div>
+        </a>
+
+        <a class="proj reveal" href="https://github.com/Rimsovannara/redmi-turbo-4-rodin-ota" target="_blank" rel="noopener">
+          <span class="num">06</span>
+          <h3>redmi-turbo-4-rodin-ota</h3>
+          <p>A curated archive of full OTA firmware and OS update packages for the Redmi Turbo 4 (rodin).</p>
+          <div class="foot"><span class="tag">Firmware · OTA</span><span class="arrow">↗</span></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="contact">
+    <div class="wrap">
+      <span class="watermark" style="top: 20px; left: 50%; transform: translateX(-50%);">縁</span>
+      <p class="jp-big reveal">連絡・LET'S TALK</p>
+      <h2 class="reveal">Let's build something.</h2>
+      <p class="reveal">Open to collaboration on Android kernel work, Python automation, and web projects. Reach out anywhere below.</p>
+      <div class="links reveal">
+        <a href="https://github.com/Rimsovannara" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://rimsovannara.github.io/" target="_blank" rel="noopener">Website</a>
+        <a href="https://t.me/RIM_SOVANNARA" target="_blank" rel="noopener">Telegram</a>
+        <a href="https://m.me/sovannararim" target="_blank" rel="noopener">Messenger</a>
+        <a href="https://facebook.com/sovannararim" target="_blank" rel="noopener">Facebook</a>
+        <a href="mailto:rimdany123@gmail.com">Email</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    © <span id="year"></span> RIM SOVANNARA · <span class="jp">ありがとう</span> for visiting
+  </div>
+</footer>
+
+<script>
+  // year
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // theme
+  const root = document.documentElement;
+  const toggle = document.getElementById('themeToggle');
+  const saved = (() => { try { return localStorage.getItem('theme'); } catch (e) { return null; } })();
+  const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+  const startTheme = saved || (prefersDark ? 'dark' : 'light');
+  setTheme(startTheme);
+  toggle.addEventListener('click', () => {
+    setTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+  });
+  function setTheme(t) {
+    root.setAttribute('data-theme', t);
+    toggle.textContent = t === 'dark' ? '☀' : '☾';
+    try { localStorage.setItem('theme', t); } catch (e) {}
+  }
+
+  // reveal on scroll
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+
+  // sakura petals
+  (function petals() {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const layer = document.getElementById('petals');
+    const COUNT = window.innerWidth < 640 ? 9 : 16;
+    for (let i = 0; i < COUNT; i++) {
+      const p = document.createElement('div');
+      p.className = 'petal';
+      const size = 8 + Math.random() * 10;
+      p.style.left = Math.random() * 100 + 'vw';
+      p.style.width = size + 'px';
+      p.style.height = size + 'px';
+      p.style.animationDuration = (9 + Math.random() * 12) + 's';
+      p.style.animationDelay = (-Math.random() * 20) + 's';
+      p.style.opacity = (0.3 + Math.random() * 0.4).toFixed(2);
+      layer.appendChild(p);
+    }
+  })();
+</script>
+</body>
+</html>
