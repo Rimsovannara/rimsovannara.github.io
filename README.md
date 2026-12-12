@@ -11,7 +11,15 @@ Mission-driven developer from Cambodia — Android kernels · Linux · web autom
 
 </div>
 
----
+<details>
+<summary>On this page</summary>
+
+- [Overview](#overview)
+- [Tech](#tech)
+- [Structure](#structure)
+- [Contact](#contact)
+
+</details>
 
 ## Overview
 
@@ -23,13 +31,11 @@ No framework, no build step, no dependencies. Just open `index.html`.
 
 ## Tech
 
-| | |
-|---|---|
-| **Markup** | Semantic HTML5 |
-| **Styling** | Hand-written CSS — custom properties, grid, `color-mix()` |
-| **Behaviour** | Vanilla JS — theme toggle, `IntersectionObserver` reveals, petal generator |
-| **Fonts** | Sora, Zen Kaku Gothic New, Zen Maru Gothic (Google Fonts) |
-| **Hosting** | GitHub Pages |
+- **Markup:** Semantic HTML5
+- **Styling:** Hand-written CSS — custom properties, grid, `color-mix()`
+- **Behaviour:** Vanilla JS — theme toggle, `IntersectionObserver` reveals, petal generator
+- **Fonts:** Sora, Zen Kaku Gothic New, Zen Maru Gothic (Google Fonts)
+- **Hosting:** GitHub Pages
 
 ## Structure
 
@@ -46,8 +52,6 @@ No framework, no build step, no dependencies. Just open `index.html`.
 - **Telegram** — [@RIM_SOVANNARA](https://t.me/RIM_SOVANNARA)
 - **Messenger** — [m.me/sovannararim](https://m.me/sovannararim)
 - **Email** — rimdany123@gmail.com
-
----
 
 <div align="center">
 <sub>© RIM SOVANNARA · ありがとう for visiting</sub>
